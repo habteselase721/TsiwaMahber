@@ -8,7 +8,7 @@ import 'package:tsiwa_mahber/features/tsiwa/domain/tsiwa_mahber.dart';
 import 'package:tsiwa_mahber/features/tsiwa/presentation/tsiwa_detail_screen.dart';
 import 'package:tsiwa_mahber/features/tsiwa/presentation/tsiwa_form_screen.dart';
 import 'package:tsiwa_mahber/core/l10n/app_strings.dart';
-import 'package:tsiwa_mahber/core/utils/image_url_helper.dart';
+import 'package:tsiwa_mahber/core/widgets/cached_network_image_view.dart';
 
 class TsiwaListScreen extends StatefulWidget {
   final String areaId;
@@ -188,24 +188,11 @@ class _TsiwaCard extends StatelessWidget {
               if (tsiwa.profileImageUrl.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(right: 12),
-                  child: ClipRRect(
+                  child: CachedNetworkImageView(
+                    url: tsiwa.profileImageUrl,
+                    width: 48,
+                    height: 48,
                     borderRadius: BorderRadius.circular(10),
-                    child: Image.network(
-                      ImageUrlHelper.toDirectUrl(tsiwa.profileImageUrl),
-                      width: 48,
-                      height: 48,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) => Container(
-                        width: 48,
-                        height: 48,
-                        decoration: BoxDecoration(
-                          color: AppTheme.primary.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: const Icon(Icons.church,
-                            color: AppTheme.primary, size: 24),
-                      ),
-                    ),
                   ),
                 ),
               Expanded(

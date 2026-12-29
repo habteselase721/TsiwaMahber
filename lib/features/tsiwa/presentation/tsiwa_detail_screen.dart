@@ -13,7 +13,7 @@ import 'package:tsiwa_mahber/features/tsiwa/presentation/tsiwa_form_screen.dart'
 import 'package:tsiwa_mahber/features/notifications/data/notification_repository.dart';
 import 'package:tsiwa_mahber/features/notifications/domain/app_notification.dart';
 import 'package:tsiwa_mahber/core/l10n/app_strings.dart';
-import 'package:tsiwa_mahber/core/utils/image_url_helper.dart';
+import 'package:tsiwa_mahber/core/widgets/cached_network_image_view.dart';
 
 class TsiwaDetailScreen extends StatefulWidget {
   final String areaId;
@@ -117,24 +117,11 @@ class _TsiwaDetailScreenState extends State<TsiwaDetailScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: Center(
-              child: ClipRRect(
+              child: CachedNetworkImageView(
+                url: tsiwa.profileImageUrl,
+                width: 80,
+                height: 80,
                 borderRadius: BorderRadius.circular(12),
-                child: Image.network(
-                  ImageUrlHelper.toDirectUrl(tsiwa.profileImageUrl),
-                  width: 80,
-                  height: 80,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      color: AppTheme.primary.withValues(alpha: 0.15),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Icon(Icons.church,
-                        color: AppTheme.primary, size: 36),
-                  ),
-                ),
               ),
             ),
           ),

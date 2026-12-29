@@ -15,6 +15,9 @@ import 'package:tsiwa_mahber/features/announcements/domain/announcement.dart';
 import 'package:tsiwa_mahber/features/announcements/domain/read_receipt.dart';
 import 'package:tsiwa_mahber/features/notifications/domain/app_notification.dart';
 import 'package:tsiwa_mahber/features/notifications/data/telegram_service.dart';
+import 'package:tsiwa_mahber/core/services/image_cache_service.dart';
+import 'package:tsiwa_mahber/core/utils/image_url_helper.dart';
+import 'package:tsiwa_mahber/core/widgets/cached_network_image_view.dart';
 
 void main() {
   group('AppConstants', () {
@@ -773,6 +776,64 @@ void main() {
       expect(config.isEnabled, false);
       expect(config.sendAnnouncements, true);
       expect(config.sendEvents, false);
+    });
+  });
+
+  group('ImageCacheService & ImageUrlHelper', () {
+    test('toDirectUrl converts Google Drive share links', () {
+      expect(
+        ImageUrlHelper.toDirectUrl(
+          'https://drive.google.com/file/d/ABC123_xyz/view?usp=sharing',
+        ),
+        'https://lh3.googleusercontent.com/d/ABC123_xyz',
+      );
+      expect(
+        ImageUrlHelper.toDirectUrl(
+          'https://drive.google.com/open?id=ABC123_xyz',
+        ),
+        'https://lh3.googleusercontent.com/d/ABC123_xyz',
+      );
+      expect(
+        ImageUrlHelper.toDirectUrl('https://example.com/photo.png'),
+        'https://example.com/photo.png',
+      );
+    });
+
+    test('cacheKeyFor normalizes equivalent Drive URLs to the same key', () {
+      final k1 = ImageCacheService.cacheKeyFor(
+        'https://drive.google.com/file/d/ABC123/view?usp=sharing',
+      );
+      final k2 = ImageCacheService.cacheKeyFor(
+        'https://drive.google.com/open?id=ABC123',
+      );
+      final k3 = ImageCacheService.cacheKeyFor(
+        'https://lh3.googleusercontent.com/d/ABC123',
+      );
+      final k4 = ImageCacheService.cacheKeyFor(
+        'https://lh3.googleusercontent.com/d/OTHER',
+      );
+
+      expect(k1, k2);
+      expect(k2, k3);
+      expect(k1, isNot(k4));
+      expect(k1, matches(RegExp(r'^img_[0-9a-f]{8}_[0-9a-f]{8}_\d+$')));
+    });
+
+    testWidgets('CachedNetworkImageView shows fallback icon when url is empty',
+        (tester) async {
+      await tester.pumpWidget(
+        const MaterialApp(
+          home: Scaffold(
+            body: CachedNetworkImageView(
+              url: '',
+              width: 48,
+              height: 48,
+            ),
+          ),
+        ),
+      );
+
+      expect(find.byIcon(Icons.church), findsOneWidget);
     });
   });
 }

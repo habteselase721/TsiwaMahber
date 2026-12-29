@@ -12,7 +12,7 @@ import 'package:tsiwa_mahber/features/announcements/data/announcement_repository
 import 'package:tsiwa_mahber/features/announcements/domain/announcement.dart';
 import 'package:tsiwa_mahber/features/announcements/presentation/announcement_detail_screen.dart';
 import 'package:tsiwa_mahber/core/constants/app_constants.dart';
-import 'package:tsiwa_mahber/core/utils/image_url_helper.dart';
+import 'package:tsiwa_mahber/core/widgets/cached_network_image_view.dart';
 
 class TsiwaMemberTab extends StatefulWidget {
   final AppUser currentUser;
@@ -146,24 +146,11 @@ class _TsiwaMemberTabState extends State<TsiwaMemberTab> {
           padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              Container(
+              CachedNetworkImageView(
+                url: tsiwa.profileImageUrl,
                 width: 48,
                 height: 48,
-                decoration: BoxDecoration(
-                  color: AppTheme.primary.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(12),
-                  image: tsiwa.profileImageUrl.isNotEmpty
-                      ? DecorationImage(
-                          image: NetworkImage(
-                              ImageUrlHelper.toDirectUrl(tsiwa.profileImageUrl)),
-                          fit: BoxFit.cover,
-                        )
-                      : null,
-                ),
-                child: tsiwa.profileImageUrl.isEmpty
-                    ? const Icon(Icons.church,
-                        color: AppTheme.primary, size: 24)
-                    : null,
+                borderRadius: BorderRadius.circular(12),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -274,24 +261,11 @@ class _TsiwaMemberTabState extends State<TsiwaMemberTab> {
         padding: const EdgeInsets.all(16),
         child: Row(
           children: [
-            Container(
+            CachedNetworkImageView(
+              url: tsiwa.profileImageUrl,
               width: 48,
               height: 48,
-              decoration: BoxDecoration(
-                color: AppTheme.primary.withValues(alpha: 0.15),
-                borderRadius: BorderRadius.circular(10),
-                image: tsiwa.profileImageUrl.isNotEmpty
-                    ? DecorationImage(
-                        image: NetworkImage(
-                            ImageUrlHelper.toDirectUrl(tsiwa.profileImageUrl)),
-                        fit: BoxFit.cover,
-                      )
-                    : null,
-              ),
-              child: tsiwa.profileImageUrl.isEmpty
-                  ? const Icon(Icons.church,
-                      color: AppTheme.primary, size: 24)
-                  : null,
+              borderRadius: BorderRadius.circular(10),
             ),
             const SizedBox(width: 12),
             Expanded(
