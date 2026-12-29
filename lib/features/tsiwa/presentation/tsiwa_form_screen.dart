@@ -5,7 +5,7 @@ import 'package:tsiwa_mahber/core/theme/app_theme.dart';
 import 'package:tsiwa_mahber/features/tsiwa/data/tsiwa_repository.dart';
 import 'package:tsiwa_mahber/features/tsiwa/domain/tsiwa_mahber.dart';
 import 'package:tsiwa_mahber/core/l10n/app_strings.dart';
-import 'package:tsiwa_mahber/core/utils/image_url_helper.dart';
+import 'package:tsiwa_mahber/core/widgets/cached_network_image_view.dart';
 
 class TsiwaFormScreen extends StatefulWidget {
   final String areaId;
@@ -428,25 +428,20 @@ class _TsiwaFormScreenState extends State<TsiwaFormScreen> {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Center(
-              child: ClipRRect(
+              child: CachedNetworkImageView(
+                url: _profileImageUrlController.text.trim(),
+                width: 80,
+                height: 80,
                 borderRadius: BorderRadius.circular(12),
-                child: Image.network(
-                  ImageUrlHelper.toDirectUrl(
-                      _profileImageUrlController.text.trim()),
+                errorWidget: Container(
                   width: 80,
                   height: 80,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) =>
-                      Container(
-                    width: 80,
-                    height: 80,
-                    decoration: BoxDecoration(
-                      color: Colors.red.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Icon(Icons.broken_image,
-                        color: Colors.red, size: 32),
+                  decoration: BoxDecoration(
+                    color: Colors.red.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(12),
                   ),
+                  child: const Icon(Icons.broken_image,
+                      color: Colors.red, size: 32),
                 ),
               ),
             ),

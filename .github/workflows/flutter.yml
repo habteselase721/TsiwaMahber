@@ -23,6 +23,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          flutter-version: '3.41.8'
 
       - name: Create platform folders if missing
         run: flutter create . --project-name tsiwa_mahber --org com.tsiwa
